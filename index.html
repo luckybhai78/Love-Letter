@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Our Story</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  background:black;
+  overflow:hidden;
+  color:white;
+}
+
+/* Scene Layout */
+.scene{
+  position:absolute;
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:40px;
+  opacity:0;
+  transform:scale(1.1);
+  transition:1s ease;
+}
+
+.scene.active{
+  opacity:1;
+  transform:scale(1);
+  z-index:2;
+}
+
+/* Background Gradients */
+.scene1{ background:linear-gradient(135deg,#1d2671,#c33764); }
+.scene2{ background:linear-gradient(135deg,#42275a,#734b6d); }
+.scene3{ background:linear-gradient(135deg,#ff5f6d,#ffc371); }
+.scene4{ background:linear-gradient(135deg,#0f2027,#2c5364); }
+
+/* Card */
+.card{
+  background:rgba(255,255,255,0.12);
+  padding:30px;
+  border-radius:20px;
+  max-width:520px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+h1{
+  margin-bottom:20px;
+  font-size:28px;
+}
+
+.typing{
+  font-size:16px;
+  line-height:1.7;
+  min-height:120px;
+  white-space:pre-line;
+}
+
+/* Buttons */
+.btn{
+  margin-top:25px;
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  font-size:15px;
+  cursor:pointer;
+  background:white;
+  color:black;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.08);
+}
+
+/* Final Buttons */
+.choice{
+  position:absolute;
+  bottom:60px;
+}
+
+.choice button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  position:absolute;
+}
+
+.yes{
+  background:#4CAF50;
+  color:white;
+  left:-80px;
+}
+
+.no{
+  background:#ff4d6d;
+  color:white;
+  left:40px;
+  transition:0.05s linear;
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  font-size:18px;
+  color:rgba(255,255,255,0.6);
+  animation:float 8s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh) scale(0);}
+  to{transform:translateY(-10vh) scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<div class="heart" style="left:10%;animation-delay:0s;">💖</div>
+<div class="heart" style="left:30%;animation-delay:2s;">💗</div>
+<div class="heart" style="left:50%;animation-delay:4s;">💘</div>
+<div class="heart" style="left:70%;animation-delay:1s;">💞</div>
+<div class="heart" style="left:90%;animation-delay:3s;">💖</div>
+
+<!-- Scene 1 -->
+<div class="scene scene1 active">
+  <div class="card">
+    <h1>✨ The Beginning</h1>
+    <div class="typing" id="text1"></div>
+    <button class="btn" onclick="nextScene()">Next ▶</button>
+  </div>
+</div>
+
+<!-- Scene 2 -->
+<div class="scene scene2">
+  <div class="card">
+    <h1>💫 The Moments</h1>
+    <div class="typing" id="text2"></div>
+    <button class="btn" onclick="nextScene()">Next ▶</button>
+  </div>
+</div>
+
+<!-- Scene 3 -->
+<div class="scene scene3">
+  <div class="card">
+    <h1>💖 The Feelings</h1>
+    <div class="typing" id="text3"></div>
+    <button class="btn" onclick="nextScene()">Next ▶</button>
+  </div>
+</div>
+
+<!-- Scene 4 (Final Proposal) -->
+<div class="scene scene4">
+  <div class="card">
+    <h1>💍 The Question</h1>
+    <div class="typing" id="text4"></div>
+    <div class="choice">
+      <button class="yes" onclick="sayYes()">Yes 💖</button>
+      <button class="no" id="noBtn">No 😢</button>
+    </div>
+    <div style="margin-top:20px;font-size:18px;" id="finalMsg"></div>
+  </div>
+</div>
+
+<script>
+const scenes = document.querySelectorAll(".scene");
+let current = 0;
+
+function nextScene(){
+  scenes[current].classList.remove("active");
+  current++;
+  if(current < scenes.length){
+    scenes[current].classList.add("active");
+  }
+}
+
+/* Typing Text */
+function typeText(id, text, speed=35){
+  let i = 0;
+  const el = document.getElementById(id);
+  function typing(){
+    if(i < text.length){
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+  typing();
+}
+
+typeText("text1",
+`Every story has a beginning...
+
+And mine began
+the day I met you.`);
+
+typeText("text2",
+`Your smile,
+your laugh,
+your presence...
+
+turned ordinary days
+into magical memories.`);
+
+typeText("text3",
+`Some people come into life
+as a blessing.
+
+You came as my peace,
+my happiness,
+my forever thought.`);
+
+typeText("text4",
+`So today...
+
+With all my heart,
+with all my love...
+
+Will you love me ? 💖`);
+
+/* FULL SCREEN FAST ESCAPING NO */
+const noBtn = document.getElementById("noBtn");
+
+function moveNo(){
+  const maxX = window.innerWidth - noBtn.clientWidth;
+  const maxY = window.innerHeight - noBtn.clientHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = `${x}px`;
+  noBtn.style.top = `${y}px`;
+  noBtn.style.transition = "0.03s linear";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+/* YES */
+function sayYes(){
+  document.getElementById("finalMsg").innerHTML =
+    "Yaaay!! 💖 i love you 2  😍✨";
+}
+</script>
+
+</body>
+</html>
